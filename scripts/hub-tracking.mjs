@@ -41,10 +41,17 @@ export const TRACKING = {
   ga4MeasurementId: 'G-HY9255GJYE',
 
   /**
-   * Meta Pixel — shared, so the demo-browsing audience is retargetable by the
-   * campaign that has to convert it.
+   * Meta Pixel — the storefront's (shop.sayadbayezid.com, pixel "bayezid"),
+   * because that is the pixel the website-packages campaign optimises on: an
+   * ad click lands on the shop, opens a live demo here, and comes back to
+   * order. One pixel makes that one journey, and the demo-browsing audience
+   * retargetable by the campaign that has to convert it.
+   *
+   * Only the hub pages use it. The raw demos under /demos/ keep their own
+   * pixel, because their checkouts fire invented Purchase events that must
+   * never reach the pixel real ad spend is judged on.
    */
-  metaPixelId: '1612338809888151',
+  metaPixelId: '1469319801771203',
 
   /**
    * GTM — THE HUB'S OWN CONTAINER. Empty until one is created.
@@ -66,9 +73,12 @@ export const TRACKING = {
 
   /**
    * The backend. Used for the server half of every Meta event, so a visitor
-   * whose Pixel is blocked is still measured.
+   * whose Pixel is blocked is still measured. It is the shop's Worker: it
+   * holds the Conversions API token for the pixel above, and its /api/track
+   * accepts this origin (TRACK_PARTNER_ORIGINS in the shop repository). It
+   * serves no /api/pixel.js, so the Pixel library falls back to Meta's own.
    */
-  apiBase: 'https://bayezid-agency-api.sayadmdbayezidhosan.workers.dev',
+  apiBase: 'https://cwb-agency.sayadmdbayezidhosan.workers.dev',
 
   /**
    * MEASUREMENT RUNS BY DEFAULT. Google still asks.
