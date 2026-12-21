@@ -49,7 +49,7 @@ const browser = await chromium.launch(launch);
 
 /** The backend's own origin. The Pixel library is served from here, and the
  *  server half of every event is posted here. */
-const WORKER = 'bayezid-agency-api.sayadmdbayezidhosan.workers.dev';
+const WORKER = 'cwb-agency.sayadmdbayezidhosan.workers.dev';
 
 /**
  * A fresh context per case: consent lives in localStorage, and a leaked "yes"
